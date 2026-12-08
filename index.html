@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tony's Art Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  </head>
+  <body class="bg-stone-200 text-stone-800">
+    <header class="sticky top-0 bg-stone-700 text-stone-100 px-4 py-4">
+      <nav class="flex flex-wrap justify-between items-center gap-3">
+        <a href="#" class="text-xl font-bold text-teal-300"
+          >Tony's Art Studio</a
+        >
+        <ul class="flex gap-6 text-sm font-medium">
+          <li>
+            <a href="#paintings" class="hover:text-teal-300">Paintings</a>
+          </li>
+          <li><a href="#hours" class="hover:text-teal-300">Hours</a></li>
+          <li><a href="#location" class="hover:text-teal-300">Location</a></li>
+          <li>
+            <a
+              href="#chat"
+              class="bg-teal-600 px-4 py-1 rounded-md hover:bg-teal-500"
+              >Ask Us</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <!-- Hero Section -->
+      <section class="bg-stone-800 text-stone-100 py-20 px-4">
+        <div class="text-center">
+          <p class="text-teal-300 uppercase">
+            Original paintings and classes in Baton Rouge
+          </p>
+          <h1 class="text-4xl md:text-5xl">
+            Take home a painting, or learn to paint one.
+          </h1>
+          <p class="text-stone-300 mb-8">
+            Hand-painted oil paintings for sale, and small painting classes for
+            beginners and kids.
+          </p>
+          <a
+            href="#paintings"
+            class="bg-teal-600 px-6 py-3 rounded-md hover:bg-teal-500"
+            >See the paintings</a
+          >
+        </div>
+      </section>
+
+      <!-- Painting section -->
+      <section id="paintings" class="m-8">
+        <h2 class="text-3xl">Original Paintings</h2>
+        <p class="text-stone-600 mt-2 mb-8">
+          Oil on canvas, painted by hand and signed. One of each, never
+          reprinted.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <article
+            class="bg-white rounded-xl shadow-md border border-stone-300 p-4"
+          >
+            <img
+              src="images/snowy-owl.jpg"
+              alt="Painting: Snowy Owl and the Falls"
+              class="w-full rounded-lg object-cover"
+            />
+            <p class="text-sm font-bold text-teal-700">Large about 24x30</p>
+            <h3>Snowy Owl &amp; the Falls</h3>
+            <p class="text-sm text-stone-600 mt-2">
+              A white owl watches a waterfall beside an old brick town.
+            </p>
+            <p class="text-lg mt-2">$100</p>
+          </article>
+
+          <!-- Card 2 -->
+          <article
+            class="bg-white rounded-xl shadow-md border border-stone-300 p-4"
+          >
+            <img
+              src="images/winter-cabin.jpg"
+              alt="Painting: Winter Cabin Ride"
+              class="w-full rounded-lg object-cover"
+            />
+            <p class="text-sm font-bold text-teal-700">
+              Medium · about 16×20 in
+            </p>
+            <h3>Winter Cabin Ride</h3>
+            <p class="text-sm text-stone-600 mt-2">
+              A motorcycle parked in the snow outside a log cabin.
+            </p>
+            <p class="text-lg mt-2">$75</p>
+          </article>
+
+          <!-- Card 3 -->
+          <article
+            class="bg-white rounded-xl shadow-md border border-stone-300 p-4"
+          >
+            <img
+              src="images/lambs-roses.jpg"
+              alt="Painting: Lambs in the Roses"
+              class="w-full rounded-lg object-cover"
+            />
+            <p class="text-sm font-bold text-teal-700">Small · about 8×10 in</p>
+            <h3>Lambs in the Roses</h3>
+            <p class="text-sm text-stone-600 mt-2">
+              Two curly lambs peek out from big red roses.
+            </p>
+            <p class="text-lg mt-2">$35</p>
+          </article>
+
+          <!-- Card 4 -->
+          <article
+            class="bg-white rounded-xl shadow-md border border-stone-300 p-4"
+          >
+            <img
+              src="images/fire-engine.jpg"
+              alt="Painting: Old Fire Engine"
+              class="w-full rounded-lg object-cover"
+            />
+            <p class="text-sm font-bold text-teal-700">Small · about 8×10 in</p>
+            <h3>Old Fire Engine</h3>
+            <p class="text-sm text-stone-600 mt-2">
+              A vintage fire engine, a red hydrant and a little flag.
+            </p>
+            <p class="text-lg mt-2">$45</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Hours & location -->
+      <section class="py-16 px-4">
+        <div class="mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Hours -->
+          <article id="hours" class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-stone-900 mb-4">Studio Hours</h2>
+            <ul>
+              <li>Tuesday to Friday: <strong>12:00 PM to 8:00 PM</strong></li>
+              <li>Saturday: <strong>9:00 AM to 4:00 PM</strong></li>
+              <li>Sunday and Monday: <strong>Closed</strong></li>
+            </ul>
+          </article>
+
+          <!-- Location -->
+          <article id="location" class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-stone-900 mb-4">Visit US</h2>
+            <p class="font-medium">2150 Government Street</p>
+            <p class="mb-4">Baton Rouge, LA 70806</p>
+            <p class="text-sm"><strong>Phone:</strong> (225) 555-0172</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chat" class="py-16 px-4">
+        <div class="bg-white rounded-2xl shadow-lg border border-stone-200">
+          <div class="bg-stone-900 text-stone-200 px-6 py-4 rounded-t-2xl">
+            <h2 class="text-lg font-bold text-teal-300">Ask our AI helper</h2>
+            <p class="text-sm text-stone-400">
+              Ask about our paintings, classes, prices, hours, or location.
+            </p>
+          </div>
+
+          <div class="p-6">
+            <div id="messages"></div>
+            <div id="status"></div>
+
+            <div class="flex gap-3">
+              <input
+                type="text"
+                id="question"
+                placeholder="How much is the owl painting?"
+                class="flex-1 rounded-lg border border-stone-300 px-4 py-2.5 text-sm"
+              />
+
+              <button id="ask-btn" class="bg-teal-600 text-white rounded-lg hover:bg-teal-500 p-5">Ask Us</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 text-center py-6 text-sm">
+      <p>Bluebonnet Art Studio · Paintings by Tony · Level 2 capstone demo</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

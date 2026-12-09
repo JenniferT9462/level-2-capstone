@@ -64,7 +64,7 @@ async function askUs() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ system: systemPrompt, message: question }),
+      body: JSON.stringify({ system: systemPrompt, message: question })
     });
 
     const data = await response.json();

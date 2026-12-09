@@ -55,8 +55,7 @@ async function askUs() {
   }
 
   addMessage("you", question);
-
-  
+  questionBox.value = "";
   statusText.textContent = "Thinking...";
 
   try {
@@ -77,7 +76,7 @@ async function askUs() {
     }
 
     statusText.textContent = "";
-    questionBox.textContent = "";
+    
 
     addMessage("bot", data.reply);
   } catch (error) {

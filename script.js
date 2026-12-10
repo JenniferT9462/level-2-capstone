@@ -110,6 +110,8 @@ async function askUs() {
 askBtn.addEventListener("click", askUs);
 
 // Challenge A - Products built w/JS
+
+// Products array of objects - we will loop thru
 const products = [
   {
     name: "Snowy Owl & the Falls",
@@ -141,14 +143,18 @@ const products = [
   },
 ];
 
+// Get the grid div from the HTML
 const productGrid = document.getElementById("product-grid");
 
+// Function that loops thru a list and creates
+// a card for each item with product information
 function showProducts(list) {
   list.forEach(function (product) {
     const card = document.createElement("article");
     card.className =
       "bg-white rounded-xl shadow-md border border-stone-300 p-4";
 
+    
     const picture = document.createElement("img");
     picture.src = product.image;
     picture.alt = product.name;
@@ -170,11 +176,13 @@ function showProducts(list) {
     price.textContent = product.price;
     price.className = "text-lg mt-2";
 
+    // Add each item to the card
     card.appendChild(picture);
     card.appendChild(size);
     card.appendChild(title);
     card.appendChild(description);
     card.appendChild(price);
+    // Add the card to the products grid
     productGrid.appendChild(card);
   });
 }
@@ -182,12 +190,17 @@ function showProducts(list) {
 showProducts(products);
 
 // Challenge H - Quick action buttons for the chatbot
+
+// Get HTML Elements
 const hoursQuick = document.getElementById("hours-quick");
 const locationQuick = document.getElementById("location-quick");
 const sizeQuick = document.getElementById("size-quick");
 
+// Attach event listeners to the quick action buttons
 hoursQuick.addEventListener("click", function (){
+    // Change the input value to our question
     questionBox.value = "What are your hours?";
+    // Call askUs()
     askUs();
 });
 
@@ -211,6 +224,7 @@ sizeQuick.addEventListener("click", function () {
 //  It allows us to hit enter in the input. 
 questionBox.addEventListener("keydown", function (event) {
     console.log(event.key);
+    // We only call askUs() when it's "Enter"
     if (event.key === "Enter") {
         askUs();
     }

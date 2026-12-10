@@ -180,3 +180,41 @@ function showProducts(list) {
 }
 
 showProducts(products);
+
+// Challenge H - Quick action buttons for the chatbot
+const hoursQuick = document.getElementById("hours-quick");
+const locationQuick = document.getElementById("location-quick");
+const sizeQuick = document.getElementById("size-quick");
+
+hoursQuick.addEventListener("click", function (){
+    questionBox.value = "What are your hours?";
+    askUs();
+});
+
+locationQuick.addEventListener("click", function () {
+    questionBox.value = "Where are you located?";
+    askUs();
+});
+
+sizeQuick.addEventListener("click", function () {
+    questionBox.value =
+      "Can you give me a list of the small paintings offered?";
+    askUs();
+});
+
+
+// keydown runs our function every time a key is pressed 
+// in the box. The browser passes in event, 
+// which tells us which key it was. 
+// We check whether it's "Enter", and if it is, 
+// we do the same thing as clicking the button.
+//  It allows us to hit enter in the input. 
+questionBox.addEventListener("keydown", function (event) {
+    console.log(event.key);
+    if (event.key === "Enter") {
+        askUs();
+    }
+})
+
+
+

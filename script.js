@@ -38,12 +38,12 @@ const statusText = document.getElementById("status");
 // Helper function to check if the message is from the bot or the user and adds it to the messages div
 // Will call it in the askUs async function for the users question and the bots reply
 function addMessage(who, text) {
-    // Creates a paragraph and saves it in a variable called bubble
+  // Creates a paragraph and saves it in a variable called bubble
   const bubble = document.createElement("p");
 
-// injects the user question or bots reply
+  // injects the user question or bots reply
   bubble.textContent = text;
-//   Checks if the who parameter is you, adds specific classes according to the who parameter
+  //   Checks if the who parameter is you, adds specific classes according to the who parameter
   if (who === "you") {
     bubble.className =
       "ml-auto w-fit max-w-[80%] bg-teal-600 text-white rounded-lg px-3 py-2 text-sm";
@@ -52,29 +52,29 @@ function addMessage(who, text) {
       "mr-auto w-fit max-w-[80%] bg-stone-200 text-stone-600 rounded-lg px-3 py-2 text-sm";
   }
 
-//   Adds the bubble to the messages div
+  //   Adds the bubble to the messages div
   messages.appendChild(bubble);
 }
 
 // Async function the posts the request to the proxy-key on render
 async function askUs() {
-//   Gets the value from the input and trims out spaces
+  //   Gets the value from the input and trims out spaces
   const question = questionBox.value.trim();
 
-//   Check if the input box is empty when clicking the ask button
+  //   Check if the input box is empty when clicking the ask button
   if (question === "") {
     statusText.textContent = "Type a question first...";
     return;
   }
 
-//   Function call to the helper function for the users question and adds to the messages div
+  //   Function call to the helper function for the users question and adds to the messages div
   addMessage("you", question);
-//   Clear out the input after clicking the ask button
+  //   Clear out the input after clicking the ask button
   questionBox.value = "";
-//   Adds the Thinking status message
+  //   Adds the Thinking status message
   statusText.textContent = "Thinking...";
 
-// try/catch
+  // try/catch
   try {
     // Fetch to the proxy server with POST, headers and body
     const response = await fetch(proxyUrl, {
@@ -82,7 +82,7 @@ async function askUs() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ system: systemPrompt, message: question })
+      body: JSON.stringify({ system: systemPrompt, message: question }),
     });
 
     // Get response data and converts to a JS value we can use with .json()
@@ -97,7 +97,6 @@ async function askUs() {
 
     // Clear the Thinking... status after we get the response
     statusText.textContent = "";
-    
 
     // Function call that adds the bots reply bubble to the messages div
     addMessage("bot", data.reply);
@@ -109,3 +108,75 @@ async function askUs() {
 
 // Attach a event listener to the ask button that calls the async function
 askBtn.addEventListener("click", askUs);
+
+// Challenge A - Products built w/JS
+const products = [
+  {
+    name: "Snowy Owl & the Falls",
+    size: "Large about 24x30",
+    image: "images/snowy-owl.jpg",
+    description: "A white owl watches a waterfall beside an old brick town.",
+    price: "$100",
+  },
+  {
+    name: "Winter Cabin Ride",
+    size: "Medium · about 16x20 in",
+    image: "images/winter-cabin.jpg",
+    description: "A motorcycle parked in the snow outside a log cabin.",
+    price: "$75",
+  },
+  {
+    name: "Lambs in the Roses",
+    size: "Small · about 8x10 in",
+    image: "images/lambs-roses.jpg",
+    description: "Two curly lambs peek out from big red roses.",
+    price: "$35",
+  },
+  {
+    name: "Old Fire Engine",
+    size: "Small · about 8x10 in",
+    image: "images/fire-engine.jpg",
+    description: "A vintage fire engine, a red hydrant and a little flag.",
+    price: "$45",
+  },
+];
+
+const productGrid = document.getElementById("product-grid");
+
+function showProducts(list) {
+  list.forEach(function (product) {
+    const card = document.createElement("article");
+    card.className =
+      "bg-white rounded-xl shadow-md border border-stone-300 p-4";
+
+    const picture = document.createElement("img");
+    picture.src = product.image;
+    picture.alt = product.name;
+    picture.className = "w-full h-64 rounded-lg object-cover mb-4";
+
+    const size = document.createElement("p");
+    size.textContent = product.size;
+    size.className = "text-sm font-bold text-teal-700";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+    title.className = "text-lg font-bold text-stone-900 mt-1";
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+    description.className = "text-sm text-stone-600 mt-2";
+
+    const price = document.createElement("p");
+    price.textContent = product.price;
+    price.className = "text-lg mt-2";
+
+    card.appendChild(picture);
+    card.appendChild(size);
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(price);
+    productGrid.appendChild(card);
+  });
+}
+
+showProducts(products);
